@@ -5,7 +5,22 @@ const EXPERIENCE_OPTIONS = [
   { label: 'Fresher', value: 'fresher' },
   { label: '1–3 Years', value: '1-3' },
   { label: '3–5 Years', value: '3-5' },
-  { label: '5–10+ Years', value: '5-10+' },
+  { label: '5–10 Years', value: '5-10+' },
+  { label: '10+ Years', value: 'executive' },
+];
+
+const CATEGORY_OPTIONS = [
+  { label: 'All Categories', value: '' },
+  { label: 'Culinary & Chefs', value: 'CULINARY' },
+  { label: 'Bakery & Pastry', value: 'BAKERY_PASTRY' },
+  { label: 'Food & Beverage Service', value: 'FOOD_AND_BEVERAGE' },
+  { label: 'Bar & Beverage', value: 'BAR_AND_BEVERAGE' },
+  { label: 'Front Office', value: 'FRONT_OFFICE' },
+  { label: 'Housekeeping', value: 'HOUSEKEEPING' },
+  { label: 'Hotel Management', value: 'HOTEL_MANAGEMENT' },
+  { label: 'Catering', value: 'CATERING' },
+  { label: 'Kitchen Stewarding', value: 'KITCHEN_STEWARDING' },
+  { label: 'Other Hospitality', value: 'OTHER' },
 ];
 
 const JobSearch = ({ filters, setFilters }) => {
@@ -47,31 +62,18 @@ const JobSearch = ({ filters, setFilters }) => {
               className="bg-transparent w-full outline-none text-slate-700 font-medium cursor-pointer appearance-none"
             >
               <option value="">All Locations</option>
-              <option value="hyderabad">Hyderabad</option>
-              <option value="secunderabad">Secunderabad</option>
-              <option value="banjara-hills">Banjara Hills</option>
-              <option value="jubilee-hills">Jubilee Hills</option>
-              <option value="madhapur">Madhapur</option>
-              <option value="hitec-city">HITEC City</option>
-              <option value="gachibowli">Gachibowli</option>
-              <option value="kondapur">Kondapur</option>
-              <option value="kukatpally">Kukatpally</option>
-              <option value="miyapur">Miyapur</option>
-              <option value="bachupally">Bachupally</option>
-              <option value="uppal">Uppal</option>
-              <option value="lb-nagar">LB Nagar</option>
-              <option value="dilsukhnagar">Dilsukhnagar</option>
-              <option value="mehdipatnam">Mehdipatnam</option>
-              <option value="tolichowki">Tolichowki</option>
-              <option value="attapur">Attapur</option>
-              <option value="kompally">Kompally</option>
-              <option value="sainikpuri">Sainikpuri</option>
-              <option value="shamshabad">Shamshabad</option>
-              <option value="Delhi">Delhi</option>
-              <option value="Benguluru">Benguluru</option>
+              <option value="Hyderabad">Hyderabad</option>
+              <option value="Secunderabad">Secunderabad</option>
+              <option value="Bengaluru">Bengaluru</option>
               <option value="Mumbai">Mumbai</option>
               <option value="Navi Mumbai">Navi Mumbai</option>
+              <option value="Delhi">Delhi</option>
               <option value="Pune">Pune</option>
+              <option value="Chennai">Chennai</option>
+              <option value="Goa">Goa</option>
+              <option value="Kolkata">Kolkata</option>
+              <option value="Visakhapatnam">Visakhapatnam</option>
+              <option value="Tirupati">Tirupati</option>
             </select>
           </div>
 
@@ -83,20 +85,11 @@ const JobSearch = ({ filters, setFilters }) => {
               onChange={handleChange}
               className="bg-transparent w-full outline-none text-slate-700 font-medium cursor-pointer appearance-none"
             >
-              <option value="">All Categories</option>
-              <option value="Chef">Chef</option>
-              <option value="Kitchen">Kitchen</option>
-              <option value="Food & Beverage">Food & Beverage</option>
-              <option value="Housekeeping">Housekeeping</option>
-              <option value="Executive Chef">Executive Chef</option>
-              <option value="Chef de Partie">Chef de Partie</option>
-              <option value="Commis Chef">Commis Chef</option>
-              <option value="International ">International</option>
-              <option value="Cuisine  Chef">Cuisine</option>
-              <option value="Bakery & Pastry">Bakery & Pastry</option>
-              <option value="Specialty Chef">Specialty Chef</option>
-              <option value="Sous Chef ">Sous Chef</option>
-              <option value="Barista ">Barista</option>
+              {CATEGORY_OPTIONS.map((cat) => (
+                <option key={cat.value} value={cat.value}>
+                  {cat.label}
+                </option>
+              ))}
             </select>
           </div>
         </div>

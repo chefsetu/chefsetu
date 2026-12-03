@@ -1,7 +1,10 @@
 import { HashRouter as Router, Routes, Route } from 'react-router-dom';
+import { AuthProvider } from './context/AuthContext.jsx';
 import Navbar from './components/Navbar.jsx';
 import Footer from './components/Footer.jsx';
 import ApplyModal from './components/ApplyModal.jsx';
+import AuthModal from './components/AuthModal.jsx';
+import ProtectedRoute from './components/ProtectedRoute.jsx';
 
 // Pages
 import Home from './pages/Home.jsx';
@@ -10,64 +13,68 @@ import CareersPage from './pages/CareersPage.jsx';
 import JobSeekersPage from "./pages/JobSeekersPage";
 import InterviewPrepPage from "./pages/InterviewPrepPage";
 import EmployersPage from './pages/EmployersPage.jsx';
+import EmployerDashboard from './pages/EmployerDashboard.jsx';
+import AdminDashboard from './pages/AdminDashboard.jsx';
 import AboutPage from './pages/AboutPage.jsx';
-// import InternshipsPage from './pages/InternshipsPage.jsx';
 import ChefProtectionPage from './pages/ChefProtectionPage.jsx';
 import EventsPage from './pages/EventsPage.jsx';
 import PrivacyPolicyPage from "./pages/PrivacyPolicyPage";
 import TermsConditionsPage from "./pages/TermsConditionsPage";
 
-
 function App() {
   return (
-    <Router>
-      <div className="min-h-screen bg-slate-50 font-sans flex flex-col">
+    <AuthProvider>
+      <Router>
+        <div className="min-h-screen bg-slate-50 font-sans flex flex-col">
 
-        <Navbar />
+          <Navbar />
 
-        <main className="flex-grow">
-          <Routes>
+          <main className="flex-grow">
+            <Routes>
 
-            {/* Home */}
-            <Route path="/" element={<Home />} />
+              {/* Public Routes */}
+              <Route path="/" element={<Home />} />
+              <Route path="/jobs" element={<JobsPage />} />
+              <Route path="/careers" element={<CareersPage />} />
+              <Route path="/employer" element={<EmployersPage />} />
+              <Route path="/about" element={<AboutPage />} />
+              <Route path="/job-seekers" element={<JobSeekersPage />} />
+              <Route path="/interview-prep" element={<InterviewPrepPage />} />
+              <Route path="/protection" element={<ChefProtectionPage />} />
+              <Route path="/events" element={<EventsPage />} />
+              <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
+              <Route path="/terms-and-conditions" element={<TermsConditionsPage />} />
 
-            {/* Jobs */}
-            <Route path="/jobs" element={<JobsPage />} />
+              {/* Role-Protected Dashboards (Token + Role Verified) */}
+              <Route
+                path="/employer/dashboard"
+                element={
+                  <ProtectedRoute allowedRoles={['EMPLOYER']}>
+                    <EmployerDashboard />
+                  </ProtectedRoute>
+                }
+              />
 
-            {/* Internships
-            <Route path="/internships" element={<InternshipsPage />} /> */}
+              <Route
+                path="/admin/dashboard"
+                element={
+                  <ProtectedRoute allowedRoles={['ADMIN']}>
+                    <AdminDashboard />
+                  </ProtectedRoute>
+                }
+              />
 
-            {/* Careers */}
-            <Route path="/careers" element={<CareersPage />} />
+            </Routes>
+          </main>
 
-            {/* Employers */}
-            <Route path="/employer" element={<EmployersPage />} />
+          <Footer />
 
-            {/* About */}
-            <Route path="/about" element={<AboutPage />} />
+          <ApplyModal />
+          <AuthModal />
 
-            <Route path="/job-seekers" element={<JobSeekersPage />} />
-
-            <Route path="/interview-prep" element={<InterviewPrepPage />} />
-
-            {/* Chef Protection */}
-            <Route path="/protection" element={<ChefProtectionPage />} />
-
-            {/* Events */}
-            <Route path="/events" element={<EventsPage />} />
-
-            <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
-            <Route path="/terms-and-conditions" element={<TermsConditionsPage />} />
-
-          </Routes>
-        </main>
-
-        <Footer />
-
-        <ApplyModal />
-
-      </div>
-    </Router>
+        </div>
+      </Router>
+    </AuthProvider>
   );
 }
 
