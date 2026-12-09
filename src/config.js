@@ -28,3 +28,9 @@ export const openComplaintForm = () => {
 export const openEventForm = () => {
   window.open(EVENT_FORM_URL, "_blank");
 };
+
+export const INDUSTRIAL_TRAINING_FORM_URL = "https://forms.gle/DvS4jotQB8rA9doN6"; // Replace with your Industrial Training Google Form URL
+
+export const openIndustrialTrainingForm = () => {
+  window.open(INDUSTRIAL_TRAINING_FORM_URL, "_blank");
+};

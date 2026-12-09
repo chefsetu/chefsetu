@@ -5,6 +5,7 @@ import {
   FiX,
   FiShield,
   FiCalendar,
+  FiChevronDown,
 } from 'react-icons/fi';
 
 import { Link } from 'react-router-dom';
@@ -13,8 +14,20 @@ import logo from '../assets/logo1.png';
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const [isExploreOpen, setIsExploreOpen] = useState(false);
 
-  const closeMenu = () => setIsOpen(false);
+  const closeMenu = () => {
+    setIsOpen(false);
+    setIsExploreOpen(false);
+  };
+
+  const exploreLinks = [
+    { name: 'Career Paths', path: '/careers' },
+    { name: 'For Hotels', path: '/employer' },
+    { name: 'Events', path: '/events', icon: 'calendar' },
+    { name: 'Chef Protect', path: '/protection', icon: 'shield' },
+    { name: 'Interview Prep', path: '/interview-prep' },
+  ];
 
   return (
     <nav className="fixed w-full bg-white/95 backdrop-blur-md shadow-sm z-50 transition-all duration-300 border-b border-gray-100">
@@ -37,7 +50,6 @@ const Navbar = () => {
           {/* DESKTOP MENU */}
           <div className="hidden lg:flex space-x-5 items-center h-full">
 
-            {/* Home */}
             <Link
               to="/"
               className="text-slate-600 hover:text-orange-500 font-medium transition-colors whitespace-nowrap"
@@ -45,7 +57,6 @@ const Navbar = () => {
               Home
             </Link>
 
-            {/* About */}
             <Link
               to="/about"
               className="text-slate-600 hover:text-orange-500 font-medium transition-colors whitespace-nowrap"
@@ -53,7 +64,6 @@ const Navbar = () => {
               About
             </Link>
 
-            {/* Find Jobs */}
             <Link
               to="/jobs"
               className="text-slate-600 hover:text-orange-500 font-medium transition-colors whitespace-nowrap"
@@ -61,41 +71,62 @@ const Navbar = () => {
               Find Jobs
             </Link>
 
-            {/* Career Paths */}
-            <Link
-              to="/careers"
-              className="text-slate-600 hover:text-orange-500 font-medium transition-colors whitespace-nowrap"
-            >
-              Career Paths
-            </Link>
+            {/* EXPLORE DROPDOWN */}
+            <div className="relative group h-full flex items-center">
 
-            {/* For Hotels */}
-            <Link
-              to="/employer"
-              className="text-slate-600 hover:text-orange-500 font-medium transition-colors whitespace-nowrap"
-            >
-              For Hotels
-            </Link>
+              <button
+                type="button"
+                className="flex items-center gap-1.5 text-slate-600 hover:text-orange-500 font-medium transition-colors whitespace-nowrap"
+              >
+                Explore
 
-            {/* Events */}
-            <Link
-              to="/events"
-              className="flex items-center gap-1.5 text-orange-600 hover:text-orange-700 font-bold transition-colors whitespace-nowrap"
-            >
-              <FiCalendar className="w-4 h-4" />
-              Events
-            </Link>
+                <FiChevronDown className="w-4 h-4 transition-transform duration-200 group-hover:rotate-180" />
+              </button>
 
-            {/* Chef Protect */}
-            <Link
-              to="/protection"
-              className="flex items-center text-orange-600 hover:text-orange-700 font-bold transition-colors whitespace-nowrap"
-            >
-              <FiShield className="mr-1.5" />
-              Chef Protect
-            </Link>
+              {/* DROPDOWN CONTENT */}
+              <div className="absolute top-full left-0 w-60 bg-white rounded-lg shadow-xl border border-gray-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all duration-200 py-2 z-50">
 
-            {/* Job Seekers */}
+                <Link
+                  to="/careers"
+                  className="block px-5 py-3 text-slate-700 hover:bg-orange-50 hover:text-orange-600 transition-colors"
+                >
+                  Career Paths
+                </Link>
+
+                <Link
+                  to="/employer"
+                  className="block px-5 py-3 text-slate-700 hover:bg-orange-50 hover:text-orange-600 transition-colors"
+                >
+                  For Hotels
+                </Link>
+
+                <Link
+                  to="/events"
+                  className="flex items-center gap-2 px-5 py-3 text-orange-600 hover:bg-orange-50 transition-colors"
+                >
+                  <FiCalendar />
+                  Events
+                </Link>
+
+                <Link
+                  to="/protection"
+                  className="flex items-center gap-2 px-5 py-3 text-orange-600 hover:bg-orange-50 transition-colors"
+                >
+                  <FiShield />
+                  Chef Protect
+                </Link>
+
+                <Link
+                  to="/interview-prep"
+                  className="block px-5 py-3 text-slate-700 hover:bg-orange-50 hover:text-orange-600 transition-colors"
+                >
+                  Interview Prep
+                </Link>
+
+              </div>
+            </div>
+
+            {/* JOB SEEKERS */}
             <Link
               to="/job-seekers"
               className="text-slate-600 hover:text-orange-500 font-medium transition-colors whitespace-nowrap"
@@ -103,12 +134,12 @@ const Navbar = () => {
               Job Seekers
             </Link>
 
-            {/* Interview Prep */}
+            {/* INDUSTRIAL TRAINING */}
             <Link
-              to="/interview-prep"
+              to="/industrial-training"
               className="text-slate-600 hover:text-orange-500 font-medium transition-colors whitespace-nowrap"
             >
-              Interview Prep
+              Industrial Training
             </Link>
 
           </div>
@@ -154,7 +185,7 @@ const Navbar = () => {
 
           <div className="px-4 pt-2 pb-6 space-y-1">
 
-            {/* Home */}
+            {/* HOME */}
             <Link
               to="/"
               onClick={closeMenu}
@@ -163,7 +194,7 @@ const Navbar = () => {
               Home
             </Link>
 
-            {/* About */}
+            {/* ABOUT */}
             <Link
               to="/about"
               onClick={closeMenu}
@@ -172,7 +203,7 @@ const Navbar = () => {
               About
             </Link>
 
-            {/* Find Jobs */}
+            {/* FIND JOBS */}
             <Link
               to="/jobs"
               onClick={closeMenu}
@@ -181,25 +212,75 @@ const Navbar = () => {
               Find Jobs
             </Link>
 
-            {/* Career Paths */}
-            <Link
-              to="/careers"
-              onClick={closeMenu}
-              className="block px-3 py-3 text-slate-700 font-medium hover:bg-slate-50 rounded-md"
-            >
-              Career Paths
-            </Link>
+            {/* EXPLORE MOBILE DROPDOWN */}
+            <div>
 
-            {/* For Hotels */}
-            <Link
-              to="/employer"
-              onClick={closeMenu}
-              className="block px-3 py-3 text-slate-700 font-medium hover:bg-slate-50 rounded-md"
-            >
-              For Hotels
-            </Link>
+              <button
+                type="button"
+                onClick={() => setIsExploreOpen(!isExploreOpen)}
+                className="w-full flex items-center justify-between px-3 py-3 text-slate-700 font-medium hover:bg-slate-50 rounded-md"
+                aria-expanded={isExploreOpen}
+              >
+                Explore
 
-            {/* Job Seekers */}
+                <FiChevronDown
+                  className={`w-4 h-4 transition-transform duration-200 ${
+                    isExploreOpen ? 'rotate-180' : ''
+                  }`}
+                />
+              </button>
+
+              {isExploreOpen && (
+                <div className="pl-4 ml-3 border-l-2 border-orange-200">
+
+                  <Link
+                    to="/careers"
+                    onClick={closeMenu}
+                    className="block px-3 py-3 text-slate-600 hover:text-orange-600 hover:bg-orange-50 rounded-md"
+                  >
+                    Career Paths
+                  </Link>
+
+                  <Link
+                    to="/employer"
+                    onClick={closeMenu}
+                    className="block px-3 py-3 text-slate-600 hover:text-orange-600 hover:bg-orange-50 rounded-md"
+                  >
+                    For Hotels
+                  </Link>
+
+                  <Link
+                    to="/events"
+                    onClick={closeMenu}
+                    className="flex items-center gap-2 px-3 py-3 text-orange-600 hover:bg-orange-50 rounded-md"
+                  >
+                    <FiCalendar />
+                    Events
+                  </Link>
+
+                  <Link
+                    to="/protection"
+                    onClick={closeMenu}
+                    className="flex items-center gap-2 px-3 py-3 text-orange-600 hover:bg-orange-50 rounded-md"
+                  >
+                    <FiShield />
+                    Chef Protect
+                  </Link>
+
+                  <Link
+                    to="/interview-prep"
+                    onClick={closeMenu}
+                    className="block px-3 py-3 text-slate-600 hover:text-orange-600 hover:bg-orange-50 rounded-md"
+                  >
+                    Interview Prep
+                  </Link>
+
+                </div>
+              )}
+
+            </div>
+
+            {/* JOB SEEKERS */}
             <Link
               to="/job-seekers"
               onClick={closeMenu}
@@ -208,36 +289,16 @@ const Navbar = () => {
               Job Seekers
             </Link>
 
-            {/* Interview Prep */}
+            {/* INDUSTRIAL TRAINING */}
             <Link
-              to="/interview-prep"
+              to="/industrial-training"
               onClick={closeMenu}
               className="block px-3 py-3 text-slate-700 font-medium hover:bg-slate-50 rounded-md"
             >
-              Interview Prep
+              Industrial Training
             </Link>
 
-            {/* Events */}
-            <Link
-              to="/events"
-              onClick={closeMenu}
-              className="flex items-center px-3 py-3 text-orange-600 font-bold hover:bg-orange-50 rounded-md"
-            >
-              <FiCalendar className="mr-2" />
-              Events
-            </Link>
-
-            {/* Chef Protect */}
-            <Link
-              to="/protection"
-              onClick={closeMenu}
-              className="flex items-center px-3 py-3 text-orange-600 font-bold hover:bg-orange-50 rounded-md"
-            >
-              <FiShield className="mr-2" />
-              Chef Protect & Rights
-            </Link>
-
-            {/* Apply Now */}
+            {/* APPLY NOW */}
             <button
               type="button"
               onClick={() => {

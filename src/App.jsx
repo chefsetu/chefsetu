@@ -16,6 +16,7 @@ import ChefProtectionPage from './pages/ChefProtectionPage.jsx';
 import EventsPage from './pages/EventsPage.jsx';
 import PrivacyPolicyPage from "./pages/PrivacyPolicyPage";
 import TermsConditionsPage from "./pages/TermsConditionsPage";
+import IndustrialTrainingPage from './pages/IndustrialTrainingPage.jsx';
 
 
 function App() {
@@ -58,7 +59,7 @@ function App() {
 
             <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
             <Route path="/terms-and-conditions" element={<TermsConditionsPage />} />
-
+            <Route path="/industrial-training" element={<IndustrialTrainingPage />} />
           </Routes>
         </main>
 
